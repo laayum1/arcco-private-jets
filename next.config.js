@@ -1,11 +1,11 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  output: 'export',
-  distDir: 'out',
-  trailingSlash: true,
-  allowedDevOrigins: ["*.preview.same-app.com"],
+  // Optimized for Vercel deployment
+  experimental: {
+    optimizePackageImports: ['lucide-react', '@radix-ui/react-icons'],
+  },
   images: {
-    unoptimized: true,
+    formats: ['image/avif', 'image/webp'],
     domains: [
       "source.unsplash.com",
       "images.unsplash.com",
@@ -35,6 +35,14 @@ const nextConfig = {
       },
     ],
   },
+  // Performance optimizations for Vercel
+  compiler: {
+    removeConsole: process.env.NODE_ENV === 'production',
+  },
+  poweredByHeader: false,
+  compress: true,
+  // Allow dev origins for Same.new preview
+  allowedDevOrigins: ["*.preview.same-app.com"],
 };
 
 module.exports = nextConfig;
